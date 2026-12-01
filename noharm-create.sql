@@ -627,6 +627,7 @@ CREATE TABLE demo."ci_atendimento" (
   "indicadores" jsonb NULL,
   "fkprescricao_ultima" int8 NULL,
   "resumo_acompanhamento" jsonb NULL,
+  "dt_proximo_recalculo" TIMESTAMP NULL,
   "updated_at" TIMESTAMP NULL,
   "updated_by" INTEGER NULL,
   "created_at" TIMESTAMP NOT NULL,
@@ -832,6 +833,8 @@ CREATE INDEX demo_pessoa_audit_nratendimento_idx ON demo.pessoa_audit USING btre
 CREATE INDEX demo_idx_presc_pendente ON demo.prescricao (idsegmento, dtprescricao) WHERE indicadores IS NULL AND agregada IS NULL AND concilia IS NULL;
 
 CREATE INDEX demo_ci_atendimento_status_idx ON demo.ci_atendimento USING btree (tp_status, dt_status);
+
+CREATE INDEX demo_ci_atendimento_proximo_recalculo_idx ON demo.ci_atendimento USING btree (dt_proximo_recalculo) WHERE tp_status IN (1, 2);
 
 CREATE INDEX demo_ci_revisao_nratendimento_idx ON demo.ci_revisao USING btree (nratendimento);
 
