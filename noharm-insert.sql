@@ -22,7 +22,7 @@ CREATE TABLE teste."memoria" (
 CREATE TABLE teste."segmento" (
   "idsegmento" SERIAL PRIMARY KEY NOT NULL,
   "nome" varchar(250) NOT NULL,
-  "status" smallint DEFAULT NULL,
+  "status" smallint NOT NULL DEFAULT 1,
   "tp_segmento" smallint,
   "cpoe" boolean not null default false,
   "cpoe_ambulatorio" boolean not null default false

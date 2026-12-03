@@ -395,7 +395,7 @@ CREATE TABLE demo."unidadeconverte_inferencia" (
 CREATE TABLE demo."segmento" (
   "idsegmento" SERIAL PRIMARY KEY NOT NULL,
   "nome" VARCHAR(250) NOT NULL,
-  "status" SMALLINT DEFAULT NULL,
+  "status" SMALLINT NOT NULL DEFAULT 1,
   "tp_segmento" SMALLINT,
   "cpoe" BOOLEAN NOT NULL DEFAULT FALSE,
   "cpoe_ambulatorio" BOOLEAN NOT NULL DEFAULT FALSE
