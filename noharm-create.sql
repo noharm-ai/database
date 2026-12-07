@@ -78,6 +78,7 @@ CREATE TABLE demo."intervencao" (
   "ram" jsonb NULL,
   "periodo_uso" int4 NULL,
   "fkci_avaliacao_atm" int8 NULL,
+  "tp_origem" int2 NULL,
   "update_at" TIMESTAMP NOT NULL DEFAULT (now() AT TIME ZONE 'America/Sao_Paulo' :: TEXT),
   "update_by" INTEGER NOT NULL,
   "outcome_at" TIMESTAMP NULL,
