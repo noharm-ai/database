@@ -1339,7 +1339,7 @@ BEGIN
         V_RESULTADO.doseconv := null;
       END IF;
     else
-      V_RESULTADO.doseconv = COALESCE(CEIL(((V_RESULTADO.doseconv+0.1)/V_DIVISOR)::numeric) * V_DIVISOR, V_RESULTADO.doseconv);
+      V_RESULTADO.doseconv := CEIL((V_RESULTADO.doseconv/V_DIVISOR)::numeric) * V_DIVISOR;
     END IF;
 
   END IF;
